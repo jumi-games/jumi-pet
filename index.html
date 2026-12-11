@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>焗米桌寵番茄鐘｜越專注，焗米越胖</title>
+<meta name="description" content="免費番茄鐘 PWA：專注 25 分鐘，橘白貓焗米陪你工作。你越專注，焗米越胖，還能解鎖歪頭、翻肚、張牙舞爪跳舞。零廣告，可安裝到手機桌面。">
+<meta name="theme-color" content="#ff8a2a">
+<link rel="canonical" href="https://jumi-pet.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="焗米桌寵番茄鐘｜越專注，焗米越胖">
+<meta property="og:description" content="專注就餵胖焗米。歪頭、翻肚、跳舞等你解鎖。免費、零廣告、可安裝。">
+<meta property="og:url" content="https://jumi-pet.pages.dev/">
+<meta property="og:image" content="https://jumi-pet.pages.dev/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:#fff3dc;color:#2b1608;min-height:100dvh}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:clamp(24px,4vw,36px);font-weight:900;letter-spacing:.02em}
+.logo span{color:#e85d04}
+.tag{font-weight:800;background:#2b1608;color:#ffe8c2;padding:8px 14px;border-radius:999px;font-size:15px}
+main{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin-top:16px}
+.card{background:#fffdf7;border:3px solid #2b1608;border-radius:24px;box-shadow:6px 6px 0 #ffb25e;padding:20px}
+.stage{position:relative;min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;background:radial-gradient(circle at 50% 78%,#ffd9a0 0 34%,transparent 35%),linear-gradient(#fff8ea,#ffe3ba)}
+.bubble{position:absolute;top:18px;left:50%;transform:translateX(-50%) rotate(-2deg);background:#fff;border:3px solid #2b1608;border-radius:18px;padding:10px 18px;font-size:clamp(20px,3.4vw,30px);font-weight:900;white-space:nowrap;z-index:3;box-shadow:4px 4px 0 #ffb25e}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-14px;width:20px;height:20px;background:#fff;border-right:3px solid #2b1608;border-bottom:3px solid #2b1608;transform:translateX(-50%) rotate(45deg)}
+#cat{width:min(340px,78vw);aspect-ratio:1;object-fit:contain;transform-origin:50% 88%;transition:transform .6s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 14px 10px rgba(90,40,0,.25));z-index:2}
+#cat.tilt{animation:tilt 1.6s ease-in-out infinite}
+#cat.belly{animation:belly 1.8s ease-in-out infinite}
+#cat.dance{animation:dance .55s ease-in-out infinite alternate}
+@keyframes tilt{0%,100%{rotate:-4deg}50%{rotate:13deg}}
+@keyframes belly{0%,100%{rotate:-5deg;translate:0 0}50%{rotate:6deg;translate:0 -14px}}
+@keyframes dance{from{rotate:-9deg;translate:0 0}to{rotate:9deg;translate:0 -22px}}
+.floor{width:72%;height:26px;background:rgba(120,55,0,.18);border-radius:50%;margin:-8px 0 12px}
+.stageTitle{font-size:22px;font-weight:900;text-align:center}
+.stageSub{font-weight:700;color:#7a4a1f;text-align:center;margin-top:4px}
+.modeRow{display:flex;gap:10px}
+.mode{flex:1;padding:13px;border:3px solid #2b1608;border-radius:16px;background:#fff;font:inherit;font-size:19px;font-weight:900;cursor:pointer}
+.mode.on{background:#ff8a2a;color:#fff}
+#time{font-size:clamp(76px,14vw,124px);line-height:1;font-weight:900;text-align:center;letter-spacing:.01em;font-variant-numeric:tabular-nums;margin:18px 0 6px}
+#phase{text-align:center;font-size:21px;font-weight:900;color:#c24e00;min-height:30px}
+.bar{height:20px;border:3px solid #2b1608;border-radius:999px;overflow:hidden;background:#ffe8c2;margin:14px 0 20px}
+#fill{height:100%;width:0;background:repeating-linear-gradient(45deg,#ff8a2a 0 16px,#ffb25e 16px 32px);transition:width .3s linear}
+.controls{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}
+button{font:inherit}
+.big{padding:16px 8px;border:3px solid #2b1608;border-radius:16px;background:#fff;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #2b1608}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 #2b1608}
+#startBtn{background:#e85d04;color:#fff}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+label{font-weight:900;font-size:16px}
+input{width:100%;margin-top:6px;padding:12px;border:3px solid #2b1608;border-radius:12px;font:inherit;font-size:20px;font-weight:800;background:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.stat{background:#fffdf7;border:3px solid #2b1608;border-radius:18px;padding:14px 8px;text-align:center}
+.stat b{display:block;font-size:clamp(24px,5vw,38px)}
+.stat span{font-weight:800;color:#7a4a1f}
+.unlocks{margin-top:20px}
+.unlocks h2{margin:0 0 6px;font-size:26px}
+.unlocks p{margin:0 0 14px;font-weight:700;color:#7a4a1f}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.act{padding:16px 8px;border:3px solid #2b1608;border-radius:16px;background:#ffe8c2;font-size:19px;font-weight:900;cursor:pointer}
+.act small{display:block;margin-top:5px;font-size:14px;color:#7a4a1f}
+.act:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
+.act.on{background:#ff8a2a;color:#fff}.act.on small{color:#fff}
+footer{margin-top:24px;text-align:center;font-weight:800;color:#7a4a1f;line-height:1.9}
+footer a{color:#c24e00}
+#installBtn{display:none;margin:14px auto 0;padding:13px 22px;border:3px solid #2b1608;border-radius:999px;background:#2b1608;color:#ffe8c2;font-size:18px;font-weight:900;cursor:pointer}
+@media(max-width:760px){main{grid-template-columns:1fr}.stage{min-height:380px}.stats{grid-template-columns:repeat(2,1fr)}.actions{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr 1fr}.big{font-size:18px;padding:15px 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo">焗米桌寵<span>番茄鐘</span> 🍅</div>
+<div class="tag">越專注，焗米越胖</div>
+</header>
+<main>
+<section class="card stage" aria-label="焗米">
+<div class="bubble" id="bubble">飯呢？先專注啦。</div>
+<img id="cat" src="assets/jumi-head-keyed.webp" alt="焗米，橘白貓，一隻深色眼、一隻霧霧的淺藍白內障眼">
+<div class="floor"></div>
+<div class="stageTitle" id="stageTitle">苗條焗米</div>
+<div class="stageSub" id="stageSub">累積專注 0 分鐘。再胖一點給我看。</div>
+</section>
+<section class="card" aria-label="計時器">
+<div class="modeRow">
+<button class="mode on" id="modeFocus">🍅 專注</button>
+<button class="mode" id="modeBreak">☕ 休息</button>
+</div>
+<div id="time">25:00</div>
+<div id="phase">按開始。不要摸魚，我盯著。</div>
+<div class="bar"><div id="fill"></div></div>
+<div class="controls">
+<button class="big" id="startBtn">▶ 開始</button>
+<button class="big" id="pauseBtn">⏸ 暫停</button>
+<button class="big" id="resetBtn">↺ 重置</button>
+</div>
+<div class="settings">
+<label>專注分鐘<input id="focusMin" type="number" min="1" max="180" value="25" inputmode="numeric"></label>
+<label>休息分鐘<input id="breakMin" type="number" min="1" max="60" value="5" inputmode="numeric"></label>
+</div>
+<button id="installBtn">📲 安裝到桌面，養我</button>
+</section>
+</main>
+<section class="stats" aria-label="統計">
+<div class="stat"><b id="todayMin">0</b><span>今日專注（分鐘）</span></div>
+<div class="stat"><b id="totalMin">0</b><span>累積專注（分鐘）</span></div>
+<div class="stat"><b id="rounds">0</b><span>完成番茄（顆）</span></div>
+<div class="stat"><b id="streak">0</b><span>連續天數（天）</span></div>
+</section>
+<section class="card unlocks">
+<h2>解鎖動作</h2>
+<p>專注分鐘到了就解鎖。點下去，焗米立刻表演。不用課金，我是貓不是手遊。</p>
+<div class="actions">
+<button class="act" id="actTilt" data-act="tilt">🫠 歪頭看你<small>累積 25 分鐘解鎖</small></button>
+<button class="act" id="actBelly" data-act="belly">🐾 翻肚子<small>累積 100 分鐘解鎖</small></button>
+<button class="act" id="actDance" data-act="dance">💃 張牙舞爪跳舞<small>累積 250 分鐘解鎖</small></button>
+</div>
+</section>
+<footer>
+焗米遊戲公司出品。零廣告，不賣你的資料，專注紀錄只存在你的裝置裡。<br>
+<a href="https://jumi-games.pages.dev/">玩更多焗米遊戲</a> · <a href="https://ko-fi.com/catjimmy">請焗米吃罐頭</a>
+</footer>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const KEY="jumiPet.v1";
+const UNLOCK={tilt:25,belly:100,dance:250};
+const IMGS={idle:"assets/jumi-head-keyed.webp",tilt:"assets/jumi-head-keyed.webp",belly:"assets/jumi-new-keyed.webp",dance:"assets/jumi-dance-keyed.webp"};
+const STAGES=[[0,"苗條焗米",1],[25,"有點圓焗米",1.08],[100,"圓滾滾焗米",1.18],[250,"胖嘟嘟老闆",1.3],[500,"罐頭山本山",1.4],[1000,"傳說級圓",1.5]];
+const SHOUTS=["做完了！罐頭呢？","一顆番茄！我又胖了，爽。","專注完畢。飯呢？飯呢？","好！休息，順便餵我。","你專注，我變胖，雙贏。"];
+let db=load();
+let mode="focus",remaining=db.settings.focus*60,total=db.settings.focus*60,timer=null,action="idle";
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.settings)return d}catch(e){}return{totalMin:0,rounds:0,days:{},settings:{focus:25,break:5}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function todayKey(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function streak(){let n=0,d=new Date();if(!db.days[todayKey(d)])d.setDate(d.getDate()-1);while(db.days[todayKey(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
+function stage(){let s=STAGES[0];for(const x of STAGES)if(db.totalMin>=x[0])s=x;return s}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function say(t){$("bubble").textContent=t}
+function render(){
+ $("time").textContent=fmt(remaining);
+ $("fill").style.width=(total?((total-remaining)/total*100):0)+"%";
+ $("modeFocus").classList.toggle("on",mode==="focus");
+ $("modeBreak").classList.toggle("on",mode==="break");
+ $("todayMin").textContent=db.days[todayKey()]||0;
+ $("totalMin").textContent=db.totalMin;
+ $("rounds").textContent=db.rounds;
+ $("streak").textContent=streak();
+ const s=stage();$("stageTitle").textContent=s[1];
+ const next=STAGES.find(x=>x[0]>db.totalMin);
+ $("stageSub").textContent="累積專注 "+db.totalMin+" 分鐘。"+(next?("再 "+(next[0]-db.totalMin)+" 分鐘變「"+next[1]+"」。"):"已經圓到沒朋友了。");
+ $("cat").style.transform="scaleX("+s[2]+") scaleY("+(1+(s[2]-1)*0.35)+")";
+ for(const a of["tilt","belly","dance"]){
+   const btn=document.querySelector('[data-act="'+a+'"]'),open=db.totalMin>=UNLOCK[a];
+   btn.disabled=!open;btn.classList.toggle("on",action===a);
+   btn.querySelector("small").textContent=open?(action===a?"表演中，點我停":"已解鎖，點我表演"):("累積 "+UNLOCK[a]+" 分鐘解鎖，還差 "+(UNLOCK[a]-db.totalMin));
+ }
+ document.title=fmt(remaining)+(mode==="focus"?" 專注中":" 休息中")+"｜焗米桌寵番茄鐘";
+}
+function setMode(m){stop();mode=m;total=remaining=(m==="focus"?db.settings.focus:db.settings.break)*60;
+ $("phase").textContent=m==="focus"?"按開始。不要摸魚，我盯著。":"休息啦。罐頭呢？";
+ say(m==="focus"?"飯呢？先專注啦。":"休息！罐頭拿來。");render()}
+function stop(){if(timer){clearInterval(timer);timer=null}$("startBtn").textContent="▶ 開始"}
+function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)();[880,1174,1568].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.18,c.currentTime+i*.16);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+i*.16+.35);o.start(c.currentTime+i*.16);o.stop(c.currentTime+i*.16+.4)})}catch(e){}}
+function complete(){
+ stop();beep();
+ if(mode==="focus"){
+   const mins=db.settings.focus,before=db.totalMin;
+   db.totalMin+=mins;db.rounds++;db.days[todayKey()]=(db.days[todayKey()]||0)+mins;save();
+   const newly=Object.keys(UNLOCK).filter(a=>before<UNLOCK[a]&&db.totalMin>=UNLOCK[a]);
+   say(SHOUTS[Math.floor(Math.random()*SHOUTS.length)]);
+   $("phase").textContent="🍅 完成一輪！+"+mins+" 分鐘。"+(newly.length?"新動作解鎖了，快點下面！":"去休息。");
+   mode="break";total=remaining=db.settings.break*60;
+ }else{
+   say("休息完了。下一顆，衝。");$("phase").textContent="休息結束。回來專注，我還沒胖夠。";
+   mode="focus";total=remaining=db.settings.focus*60;
+ }
+ render();
+}
+function tick(){remaining--;if(remaining<=0){remaining=0;render();complete()}else render()}
+$("startBtn").onclick=()=>{if(timer)return;timer=setInterval(tick,1000);$("startBtn").textContent="● 進行中";
+ $("phase").textContent=mode==="focus"?"專注中。我陪你，順便變胖。":"休息中。伸懶腰，喝水。";
+ say(mode==="focus"?"盯——不准摸魚。":"呼嚕呼嚕。");render()};
+$("pauseBtn").onclick=()=>{if(!timer)return;stop();$("phase").textContent="暫停。快回來，我會餓。";say("停？飯呢？");render()};
+$("resetBtn").onclick=()=>setMode(mode);
+$("modeFocus").onclick=()=>setMode("focus");
+$("modeBreak").onclick=()=>setMode("break");
+function bindSetting(id,key,min,max){$(id).value=db.settings[key];$(id).onchange=()=>{let v=Math.round(Number($(id).value)||min);v=Math.min(max,Math.max(min,v));$(id).value=v;db.settings[key]=v;save();if((key==="focus")===(mode==="focus"))setMode(mode);else render()}}
+bindSetting("focusMin","focus",1,180);bindSetting("breakMin","break",1,60);
+document.querySelectorAll(".act").forEach(btn=>btn.onclick=()=>{
+ const a=btn.dataset.act;
+ if(action===a){action="idle";$("cat").className="";$("cat").src=IMGS.idle;say("表演完了。罐頭呢？")}
+ else{action=a;$("cat").className=a;$("cat").src=IMGS[a];
+   say(a==="tilt"?"歪頭。看清楚一點。":a==="belly"?"翻肚子！摸啦摸啦。":"張牙舞爪！跳舞！")}
+ render();
+});
+let deferredInstall=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="block"});
+$("installBtn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none"};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+window.JumiPet={complete,state:()=>({mode,remaining,totalMin:db.totalMin,rounds:db.rounds,streak:streak()})};
+render();
+</script>
+</body>
+</html>
