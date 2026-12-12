@@ -29,7 +29,7 @@ main{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin-top:16px}
 .stage{position:relative;min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;background:radial-gradient(circle at 50% 78%,#ffd9a0 0 34%,transparent 35%),linear-gradient(#fff8ea,#ffe3ba)}
 .bubble{position:absolute;top:18px;left:50%;transform:translateX(-50%) rotate(-2deg);background:#fff;border:3px solid #2b1608;border-radius:18px;padding:10px 18px;font-size:clamp(20px,3.4vw,30px);font-weight:900;white-space:nowrap;z-index:3;box-shadow:4px 4px 0 #ffb25e}
 .bubble:after{content:"";position:absolute;left:50%;bottom:-14px;width:20px;height:20px;background:#fff;border-right:3px solid #2b1608;border-bottom:3px solid #2b1608;transform:translateX(-50%) rotate(45deg)}
-#cat{width:min(340px,78vw);aspect-ratio:1;object-fit:contain;transform-origin:50% 88%;transition:transform .6s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 14px 10px rgba(90,40,0,.25));z-index:2}
+#cat{width:min(300px,70vw);max-height:380px;object-fit:contain;transform-origin:50% 88%;transition:transform .6s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 14px 10px rgba(90,40,0,.25));z-index:2}
 #cat.tilt{animation:tilt 1.6s ease-in-out infinite}
 #cat.belly{animation:belly 1.8s ease-in-out infinite}
 #cat.dance{animation:dance .55s ease-in-out infinite alternate}
@@ -81,7 +81,7 @@ footer a{color:#c24e00}
 <main>
 <section class="card stage" aria-label="焗米">
 <div class="bubble" id="bubble">飯呢？先專注啦。</div>
-<img id="cat" src="assets/jumi-head-keyed.webp" alt="焗米，橘白貓，一隻深色眼、一隻霧霧的淺藍白內障眼">
+<img id="cat" src="assets/jumi-sit-trim.webp" alt="焗米，橘白貓，一隻深色眼、一隻霧霧的淺藍白內障眼">
 <div class="floor"></div>
 <div class="stageTitle" id="stageTitle">苗條焗米</div>
 <div class="stageSub" id="stageSub">累積專注 0 分鐘。再胖一點給我看。</div>
@@ -131,7 +131,7 @@ footer a{color:#c24e00}
 const $=id=>document.getElementById(id);
 const KEY="jumiPet.v1";
 const UNLOCK={tilt:25,belly:100,dance:250};
-const IMGS={idle:"assets/jumi-head-keyed.webp",tilt:"assets/jumi-head-keyed.webp",belly:"assets/jumi-new-keyed.webp",dance:"assets/jumi-dance-keyed.webp"};
+const IMGS={idle:"assets/jumi-sit-trim.webp",tilt:"assets/jumi-sit-trim.webp",belly:"assets/jumi-new-keyed.webp",dance:"assets/jumi-stand-trim.webp"};
 const STAGES=[[0,"苗條焗米",1],[25,"有點圓焗米",1.08],[100,"圓滾滾焗米",1.18],[250,"胖嘟嘟老闆",1.3],[500,"罐頭山本山",1.4],[1000,"傳說級圓",1.5]];
 const SHOUTS=["做完了！罐頭呢？","一顆番茄！我又胖了，爽。","專注完畢。飯呢？飯呢？","好！休息，順便餵我。","你專注，我變胖，雙贏。"];
 let db=load();
